@@ -443,6 +443,51 @@
   .equation mjx-container[jax="SVG"]{color:var(--ink)}
   .equation mjx-container[jax="SVG"][display="true"]{margin:.15em 0 !important}
 </style>
+<style>
+  /* P11 after moving the symbol convention */
+  .theory-split-solo{display:flex;flex-direction:column;gap:0}
+  .theory-split-solo .theory-text{flex:1;width:100%;max-width:1040px;gap:26px}
+  .theory-split-solo .theory-lead{font-size:17px;margin-bottom:10px}
+  .theory-split-solo .theory-list{gap:10px}
+  .theory-split-solo .theory-list li{font-size:18px;line-height:1.9}
+  .theory-split-solo .theory-list li::before{font-size:13px;line-height:2.5}
+
+  /* P12: energy formulas on the left, updated symbol conventions on the right */
+  .theory-energy-split{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px}
+  .theory-energy-left{gap:10px;min-width:0}
+  .theory-energy-left .formula-panel{padding:11px 17px 12px}
+  .theory-energy-left .formula-panel .theory-lead{font-size:9px;margin-bottom:5px}
+  .theory-energy-left .formula-lines{gap:4px}
+  .theory-energy-left .eq-lg{font-size:27px}
+  .theory-energy-left .eq-sm{font-size:17.5px}
+  .theory-energy-left .eq-md{font-size:17.5px}
+  .theory-energy-left mjx-container[jax="SVG"][display="true"]{margin:.08em 0 !important}
+  .symbol-side{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0}
+  .symbol-figure{flex:0 0 auto}
+  .symbol-figure .fig-body{flex:0 0 255px;height:255px}
+  .symbol-defs{list-style:none;margin:0;padding:9px 2px 0;display:flex;flex-direction:column;gap:3px;
+    font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .symbol-defs li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;align-items:baseline}
+  .symbol-defs .sym{color:var(--blue);font-weight:600;white-space:nowrap}
+</style>
+<style>
+  /* Supplementary theory page: Rayleigh dissipation and generalized viscous forces */
+  .damping-layout{gap:13px}
+  .damping-layout > .theory-lead{font-size:15.5px}
+  .damping-layout .formula-panel{padding:10px 20px 11px}
+  .damping-layout .eq-damping{font-size:21px}
+  .damping-layout mjx-container[jax="SVG"][display="true"]{margin:.06em 0 !important}
+  .damping-bottom{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:16px}
+  .damping-bottom .theory-lead{font-size:15.5px;margin-bottom:6px}
+  .damping-bottom .formula-panel{padding:9px 18px 10px}
+  .damping-symbols{background:var(--panel);border:1px solid var(--line-strong);border-left:3px solid var(--blue);
+    padding:10px 15px;display:flex;flex-direction:column;justify-content:center}
+  .damping-symbol-title{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--blue);margin-bottom:6px}
+  .damping-defs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;
+    font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .damping-defs li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:baseline}
+  .damping-defs .sym{color:var(--blue);font-weight:600;white-space:nowrap}
+</style>
 <script>
 window.MathJax = {
   tex: {
@@ -952,7 +997,7 @@ window.MathJax = {
                 <li>内球与外球均发生纯滚动，不存在滑动</li>
                 <li>忽略液面晃动</li>
                 <li>内部重球在运动过程中几乎贴底，即 \(\beta \approx 0,\ \dot{\beta} \approx 0\)</li>
-                <li>外部的阻力，以及液体带来的阻尼因子为顶置</li>
+                <li>外部的阻力，以及液体带来的阻尼因子为定值</li>
               </ol>
             </div>
             <div class="theory-block">
@@ -990,7 +1035,8 @@ window.MathJax = {
             <h2 class="page-title">体系的总动能与势能</h2>
           </div>
         </div>
-        <div class="theory-energy">
+        <div class="theory-split theory-energy-split">
+          <div class="theory-energy theory-energy-left">
           <div class="formula-panel">
             <p class="theory-lead">我们可以给出体系的总动能</p>
             <div class="equation eq-lg">\[ T = \frac{1}{2}J\dot\phi^2 + B(\beta)\dot\phi\dot\beta + \frac{1}{2}C_\beta\dot\beta^2 \]</div>
@@ -1006,6 +1052,83 @@ window.MathJax = {
           <div class="formula-panel">
             <p class="theory-lead">与势能</p>
             <div class="equation eq-md">\[ V = -D\phi - W_b a \cos\beta,\qquad D = MgR \sin\alpha,\qquad W_b = (m_b - m_d)g \]</div>
+          </div>
+          </div>
+          <aside class="symbol-side">
+            <figure class="fig-card symbol-figure">
+              <div class="fig-head"><b>FIG. 14</b><span>符号约定</span></div>
+              <div class="fig-body">
+                <img src="https://cdn.jsdelivr.net/gh/IvyChere/notes@main/static/WHUPT2026/assets/symbol_conventions.png" alt="符号约定">
+              </div>
+              <ul class="symbol-defs">
+                <li><span class="sym">\(I_s/M_s\)</span><span>球壳与液体的总转动惯量/质量</span></li>
+                <li><span class="sym">\(I_b/m_b\)</span><span>内球的转动惯量/质量</span></li>
+                <li><span class="sym">\(m_d\)</span><span>内球排开液体的质量</span></li>
+                <li><span class="sym">\(D\)</span><span>重力沿斜面的分量</span></li>
+                <li><span class="sym">\(W_b\)</span><span>考虑浮力后内球的等效重量</span></li>
+              </ul>
+            </figure>
+          </aside>
+        </div>
+      </div>
+      <footer class="sfoot">
+        <span>蜗牛球 / The Snail Ball</span>
+        <span>WHUPT · Problem 3</span>
+      </footer>
+    </article>
+
+    <!-- Theory 02b 流体的粘滞阻尼 -->
+    <article class="slide" id="theory-damping">
+      <header class="topbar">
+        <span class="brand">WHUPT · Problem 3</span>
+        <span class="sheet" data-sheet></span>
+      </header>
+      <div class="content">
+        <div class="page-head">
+          <div class="hgroup">
+            <span class="kicker">理论分析</span>
+            <h2 class="page-title">流体的粘滞阻尼</h2>
+          </div>
+        </div>
+        <div class="theory-eq-layout damping-layout">
+          <p class="theory-lead">而流体的粘滞阻尼有瑞利耗散函数：</p>
+          <div class="formula-panel damping-formula">
+            <div class="equation eq-damping">\[
+              \boxed{
+              \mathcal{F}_v=\frac{1}{2}b_s\dot\phi^2
+              +\frac{1}{2}b_b\left(\frac{R_i\dot\phi+a\dot\beta}{r}\right)^2,
+              \qquad
+              Q_i^v=-\frac{\partial\mathcal{F}_v}{\partial\dot q_i}
+              }
+            \]</div>
+          </div>
+          <p class="theory-lead">可以得到在 \(\phi\) 和 \(\beta\) 两个自由度上的广义粘滞力为</p>
+          <div class="formula-panel damping-formula">
+            <div class="equation eq-damping">\[
+              Q_\phi^v=-b_s\dot\phi-b_b\frac{R_i}{r}\frac{R_i\dot\phi+a\dot\beta}{r},
+              \qquad
+              Q_\beta^v=-b_b\frac{a}{r}\frac{R_i\dot\phi+a\dot\beta}{r}.
+            \]</div>
+          </div>
+          <div class="damping-bottom">
+            <div class="damping-roll">
+              <p class="theory-lead">滚阻为</p>
+              <div class="formula-panel damping-formula">
+                <div class="equation eq-damping">\[
+                  Q_\phi^{T_0}=-T_0\,\operatorname{sgn}\dot\phi,
+                  \qquad
+                  Q_\beta^{T_0}=0.
+                \]</div>
+              </div>
+            </div>
+            <div class="damping-symbols">
+              <div class="damping-symbol-title">符号约定：</div>
+              <ul class="damping-defs">
+                <li><span class="sym">\(b_s\)</span><span>流体对外壳的阻尼系数</span></li>
+                <li><span class="sym">\(b_b\)</span><span>流体对内球的阻尼系数</span></li>
+                <li><span class="sym">\(T_0\)</span><span>为球的滚动阻力矩</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -1062,7 +1185,7 @@ window.MathJax = {
           </div>
         </div>
         <div class="steady-layout">
-          <p class="theory-lead" style="font-size:17px;margin-bottom:0">稳定时：</p>
+          <p class="theory-lead" style="font-size:17px;margin-bottom:0">稳定时：\(\ddot{\phi} = 0\)，可以解出</p>
           <div class="eq-box">
             <div class="equation eq-xl">\[ v_\infty = \frac{R(D-T_0)}{b_{\mathrm{eff}}} = \frac{MgR^2}{b_{\mathrm{eff}}}\sin\alpha - \frac{RT_0}{b_{\mathrm{eff}}} \]</div>
           </div>
@@ -1518,7 +1641,7 @@ window.MathJax = {
   <span class="hud-name">WHUPT 第三题 · 蜗牛球</span>
   <button class="toc-btn" id="hudToc" type="button" title="回到目录">目录</button>
   <button id="prev" type="button" aria-label="上一页">‹</button>
-  <span id="counter">01 / 26</span>
+  <span id="counter">01 / 27</span>
   <button id="next" type="button" aria-label="下一页">›</button>
   <button class="play-btn" id="btnPlay" type="button" title="全屏播放">播放</button>
   <span class="hint">← → 翻页 · T 目录 · F 全屏</span>
