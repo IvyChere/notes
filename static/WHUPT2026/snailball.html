@@ -907,17 +907,17 @@ window.MathJax = {
           <div class="flow-node p3">
             <span class="fid">STEP 03</span>
             <h3>重球滞留后方</h3>
-            <p>重球质量大、惯性大，相对壳体向后滞后。</p>
+            <p>液体粘性大，重球的运动相对壳体向后滞后。</p>
           </div>
           <div class="flow-node p4">
             <span class="fid">STEP 04</span>
-            <h3>恢复力矩，壳体减速</h3>
-            <p>重球被流体带向运动后方，产生恢复力矩。</p>
+            <h3>壳体减速</h3>
+            <p>重球靠后导致质心向后偏移，产生恢复力矩。</p>
           </div>
           <div class="flow-node p5">
             <span class="fid">STEP 05</span>
-            <h3>重力克服，再次运动</h3>
-            <p>重力足以克服该力矩，球壳再次运动。</p>
+            <h3>再次运动</h3>
+            <p>速度减小，重球缓慢回摆，整体继续向下运动</p>
           </div>
         </div>
         <div class="outcomes">
@@ -952,7 +952,7 @@ window.MathJax = {
                 <li>内球与外球均发生纯滚动，不存在滑动</li>
                 <li>忽略液面晃动</li>
                 <li>内部重球在运动过程中几乎贴底，即 \(\beta \approx 0,\ \dot{\beta} \approx 0\)</li>
-                <li>外部的阻力恒定</li>
+                <li>外部的阻力，以及液体带来的阻尼因子为顶置</li>
               </ol>
             </div>
             <div class="theory-block">
@@ -1029,7 +1029,7 @@ window.MathJax = {
           </div>
         </div>
         <div class="theory-eq-layout">
-          <p class="theory-lead">考虑广义力，由欧拉拉格朗日方程可以得到：</p>
+          <p class="theory-lead">考虑重力、摩擦力和粘滞阻力，由欧拉拉格朗日方程可以得到：</p>
           <div class="formula-panel">
             <div class="formula-lines">
               <div class="equation eq-line">\[ J\ddot\phi + B\ddot\beta - m_b a R \sin(\alpha+\beta)\dot\beta^2 = D - T_0 - b_{\mathrm{eff}}\dot\phi, \]</div>
