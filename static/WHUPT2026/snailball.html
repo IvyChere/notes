@@ -488,6 +488,10 @@
   .damping-defs li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:baseline}
   .damping-defs .sym{color:var(--blue);font-weight:600;white-space:nowrap}
 </style>
+<style>
+  /* P10: slightly tighter title-to-body and body-line spacing */
+  #qualitative-flow .page-head{margin-bottom:6px}
+  #qualitative-flow .lead{line-height:1.5}</style>
 <script>
 window.MathJax = {
   tex: {
@@ -913,7 +917,7 @@ window.MathJax = {
     </article>
 
     <!-- 10 反馈循环 -->
-    <article class="slide">
+    <article class="slide" id="qualitative-flow">
       <header class="topbar">
         <span class="brand">WHUPT · Problem 3</span>
         <span class="sheet" data-sheet></span>
@@ -925,7 +929,7 @@ window.MathJax = {
             <h2 class="page-title">定性分析</h2>
           </div>
         </div>
-        <p class="lead" style="margin-bottom:6px">壳体向下运动，粘性流体被带动，重球被带向运动后方并产生恢复力矩；壳体减速，随后重力足以克服这一力矩，球壳再次运动。</p>
+        <p class="lead" style="margin-bottom:6px">斜面倾角较大时，运动发生的极快，球内部可以视为静态的（整个体系近似为一个刚体），此时近似做匀加速运动；<br>斜面倾角较小时，球内部的运动近似为一个准静态的过程，运动大致如下：</p>
         <div class="pentagon">
           <svg class="pentagon-arrows" viewBox="0 0 1120 400" preserveAspectRatio="none" aria-hidden="true">
             <defs>
