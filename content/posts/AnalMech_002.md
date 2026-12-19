@@ -96,7 +96,6 @@ $$
 
 $$
 \delta S = \int_{t_1}^{t_2}\left( L[y + \delta y] - L[y] \right)\mathrm d x = \int_{t_1}^{t_2} \delta L \mathrm d x
-
 $$
 
 我们仿照函数的导数，设$\delta L = \dfrac{\delta S}{\delta y}\delta y$，我们称形式上的记号$\dfrac{\delta S}{\delta y}$为$S$的 **“泛函导数”**

@@ -1,0 +1,26 @@
+WHUPT2026 asset manifest
+
+Original material name  ->  output file name
+11deg,v-t.png  ->  11deg_v-t.png
+11deg.mp4  ->  11deg.mp4
+17deg,v-t.png  ->  17deg_v-t.png
+17deg.mp4  ->  17deg.mp4
+3.5度_位移时间对比.png  ->  3.5deg_displacement_time.png
+4.0度_位移时间对比.png  ->  4.0deg_displacement_time.png
+4.5度_位移时间对比.png  ->  4.5deg_displacement_time.png
+5.5度_位移时间对比.png  ->  5.5deg_displacement_time.png
+6.0度_位移时间对比.png  ->  6.0deg_displacement_time.png
+7.5度_位移时间对比.png  ->  7.5deg_displacement_time.png
+8.0度_位移时间对比.png  ->  8.0deg_displacement_time.png
+实验装置示意图.png  ->  experimental_setup.png
+无液体-水-甘油_对比.mp4  ->  comparison_no_fluid_water_glycerol.mp4
+汇总_15-17度位移时间对比.png  ->  summary_15-17deg_displacement_time.png
+蜗牛球图示.png  ->  snail_ball_diagram.png
+设计初稿.md  ->  design_draft.md
+--- added with theory update ---
+素材\理论\符号约定.png -> symbol_conventions.png
+素材\理论\8.0度_无接缝模型_vt.png -> 8.0deg_no_seam_model_vt.png
+素材\理论\理论分析.md -> theory_analysis.md
+
+--- offline math renderer ---
+MathJax 3.2.2 tex-svg-full.min.js -> assets/mathjax/tex-svg-full.min.js
