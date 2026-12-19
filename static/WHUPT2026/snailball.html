@@ -452,7 +452,28 @@ window.MathJax = {
   svg: { fontCache: 'global' }
 };
 </script>
-<script src="assets/mathjax/tex-svg-full.min.js" defer></script>
+<!-- 在线版：公式渲染器从国内 CDN 加载，不使用本地 MathJax -->
+<link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.bootcdn.net">
+<link rel="dns-prefetch" href="https://cdn.staticfile.net">
+<script>
+(function () {
+  var cdns = [
+    'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js',
+    'https://cdn.staticfile.net/mathjax/3.2.2/es5/tex-svg-full.min.js'
+  ];
+  var i = 0;
+  function load() {
+    if (i >= cdns.length) return;
+    var s = document.createElement('script');
+    s.src = cdns[i++];
+    s.async = true;
+    s.onerror = load;
+    document.head.appendChild(s);
+  }
+  load();
+})();
+</script>
 </head>
 <body>
 
@@ -1264,7 +1285,7 @@ window.MathJax = {
         </div>
         <div class="seam-top">
           <div class="seam-notes">
-            <p>由于实验装置的限制，亚克力球壳的上下半球存在接缝。尽管我们对接缝进行了打磨，但是它对运动的影响仍然十分巨大。</p>
+            <p>由于实验装置的限制，亚克力球壳的上下半球存在接缝。尽管我们对接缝进行了打磨，但是它对运动的影响仍然存在。</p>
             <p>当角度进一步减小时，低速而不均匀的运动更加明显，但同样也受接缝的影响较大。因此，我们采用了考虑接缝的物理仿真。</p>
           </div>
           <div class="seam-fact">
