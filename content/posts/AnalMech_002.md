@@ -106,9 +106,9 @@ $$
 
 当我们对这一坨数学玩意感到手足无措的时候，我们可以发挥一下我们物理学家的传统艺能——联想. （虽然数学家们会感到很生气，但是我们不去管他）
 
-对于一元函数，我们可以对它做泰勒展开. 哪对一个泛函凭什么就不行？说干就干.
+对于一元函数，我们可以对它做泰勒展开. 那对一个泛函凭什么就不行？说干就干.
 
-我们稍微“拨动”一下泛函$S$，得到$\tilde{S} = S[y + \epsilon\ \delta y]$，把它对$\epsilon \ \delta y$展开：
+我们稍微“拨动”一下泛函$S$，得到$\tilde{S} = S[y + \epsilon\ \delta y]$，把它对$\epsilon \ \delta y$（也就是$\delta S$）展开：
 
 $$
 S[y + \epsilon \ \delta y] = S[y] + \epsilon \ \delta S + \frac{1}{2!} \epsilon^2 \ \delta^2 S + \dots
