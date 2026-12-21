@@ -19,7 +19,7 @@ $$
 \mathbf{F}=m\mathbf{\ddot{x}}
 $$
 
-对于不同的力， $\mathbf{F}$ 的形式有所不同。但是只要代入求解上述的微分方程，再加上 $\textbf{x} $与 $\mathbf{\ddot{x}}$ 的初值条件，我们就可以得到这一个质点的运动方程$\mathbf{x} = \mathbf{x}(\mathrm{t})$ .
+对于不同的力， $\mathbf{F}$ 的形式有所不同。但是只要代入求解上述的微分方程，再加上 $\mathbf {x}$与 $\mathbf{\ddot{x}}$ 的初值条件，我们就可以得到这一个质点的运动方程$\mathbf{x} = \mathbf{x}(\mathrm{t})$ .
 
 看起来，牛顿第二定律似乎足够我们解决大多数的动力学问题了. 但是对于具体的物理情景而言，情况似乎要复杂得多.
 
@@ -94,7 +94,7 @@ $$
 
 这个结论在位形空间中是否成立呢？要研究这个问题，我们只需要知道位形空间中牛顿第二定律的阶数即可.
 
-为了书写方便，我们将引入$Einstein$求和约定：**当一个表达式中出现了重复的指标（包括上标、下标）（我们称之为“哑指标”）相乘时，将这个重复指标视为求和索引，对表达式进行遍历求和**：
+为了书写方便，我们将引入$\text{Einstein}$求和约定：**当一个表达式中出现了重复的指标（包括上标、下标）（我们称之为“哑指标”）相乘时，将这个重复指标视为求和索引，对表达式进行遍历求和**：
 
 $$
 p_i q_i :=\sum_{i=1}^{n} p_i q_i
@@ -114,7 +114,7 @@ $$
 
 
 
-### 2. $D'Alembert$原理与$Euler-Lagrange$方程
+### 2. $\text{D'Alembert}$原理与$\text{Euler-Lagrange}$方程
 
 约束的问题解决了. 可我们又遇到了一个新的问题：按照我们上面的做法，我们需要求出在某套广义坐标$\mathbf{q}$下牛顿第二定律的具体形式，才可以对运动学问题进行求解. 我们能否想办法绕过牛顿第二定律，找到某种可以一劳永逸的方法呢？
 
@@ -164,7 +164,7 @@ $$
 
 可是，在绝大多数情况下，质点的运动都是非平衡的。事实上，对于一个质点而言，它往往受到自由外力$\mathbf F$，约束力$\mathbf R$（作用是将质点束缚在约束条件上）的作用. 难道我们就要就此抛弃虚功原理这个简洁高效的方法了吗？
 
-这个时候法国物理学家$J. D'Alembert$ 跳了出来。他说，质点的运动满足牛顿第二定律
+这个时候法国物理学家$\text{J. D'Alembert}$ 跳了出来。他说，质点的运动满足牛顿第二定律
 
 $$
 \mathbf {F + R} = m\mathbf{\ddot{r}}
@@ -200,7 +200,7 @@ $$
 \mathbf{\delta r} = \sum_{\alpha = 1}^{s} \frac{\partial \mathbf{r}}{\partial q^\alpha} \delta q^\alpha
 $$
 
-牢记$Einstein$求和约定（见1.2.2），我们可以把它改写为
+牢记$\text{Einstein}$求和约定（见1.2.2），我们可以把它改写为
 
 $$
 \mathbf{\delta r} = \frac {\partial \mathbf{r}}{\partial q^\alpha} \delta q^\alpha
@@ -212,13 +212,13 @@ $$
 \left( \mathbf {F} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha} - m \mathbf{\ddot r} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha}\right) \delta q^\alpha =0
 $$
 
-由于广义坐标$\mathbf q = (q^1, q^2, \dots, q^s)$这$s$个变量两两独立，为使上面这个$s$项和式（牢记$Einstein$求和约定！）为$0$，则其中的每一项系数
+由于广义坐标$\mathbf q = (q^1, q^2, \dots, q^s)$这$s$个变量两两独立，为使上面这个$s$项和式（牢记$\text{Einstein}$求和约定！）为$0$，则其中的每一项系数
 
 $$
 \mathbf {F} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha} - m \mathbf{\ddot r} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha} = 0
 $$
 
-多说一嘴，现在这个式子中已经不存在相乘的重复指标了，不符合$Einstein$求和约定的使用条件. 因此$q^\alpha$就是一个带指标的变量. 
+多说一嘴，现在这个式子中已经不存在相乘的重复指标了，不符合$\text{Einstein}$求和约定的使用条件. 因此$q^\alpha$就是一个带指标的变量. 
 
 为了简化这个等式的形式，我们定义$Q_\alpha = \mathbf {F} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha}$，称之为**广义力（在$q^\alpha$上的分量）**[^2] .广义力的具体形式我们马上就会给出. 我们把上式改写成：
 
@@ -238,7 +238,7 @@ $$
 \mathbf{\dot r} = \frac{\partial \mathbf{r}}{\partial q^\beta}\dot q^\beta
 $$
 
-这里有出现重复指标$\beta$，注意$Einstein$求和约定！
+这里有出现重复指标$\beta$，注意$\text{Einstein}$求和约定！
 
 从这里，我们可以得到一个结论：
 
@@ -280,9 +280,9 @@ $$
 Q_\alpha = \frac{\mathrm d}{\mathrm d t}\left( \frac{\partial T}{\partial \dot q^\alpha}\right) - \frac{\partial T}{\partial q^\alpha} 
 $$
 
-这个式子称为$D'Alambert$虚功原理.
+这个式子称为$\text{D'Alambert}$虚功原理.
 
-##### 2.1.3 $Euler-Lagrange$方程
+##### 2.1.3 $\text{Euler-Lagrange}$方程
 
 我们来看看广义力又是什么.
 
@@ -292,7 +292,7 @@ $$
 Q_\alpha = \mathbf {F} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha} = -\frac{\partial V}{\partial \mathbf r} \cdot \frac {\partial \mathbf{r}}{\partial q^\alpha} = -\frac{\partial V}{\partial q^\alpha}
 $$
 
-代入$D'Alembert$虚功原理的表达式，整理得：
+代入$\text{D'Alembert}$虚功原理的表达式，整理得：
 
 $$
 \frac{\mathrm d}{\mathrm d t}\left(\frac{\partial T}{\partial \dot q^\alpha}\right) - \frac{\partial \left(T - V\right)}{\partial q^\alpha} =0
@@ -304,7 +304,7 @@ $$
 \frac{\mathrm d}{\mathrm d t}\left(\frac{\partial L}{\partial \dot q^\alpha}\right) - \frac{\partial L}{\partial q^\alpha} =0
 $$
 
-这个方程称为$Euler-Lagrange$方程. $L(t, \mathbf{q,\dot q })$称为系统的**拉格朗日量**$Lagrangian$. 我们将其反代回$D'Alembert$虚功原理表达式：
+这个方程称为$\text{Euler-Lagrange}$方程. $L(t, \mathbf{q,\dot q })$称为系统的**拉格朗日量**$\text{Lagrangian}$. 我们将其反代回$D'Alembert$虚功原理表达式：
 
 $$
 \begin{aligned}
@@ -323,13 +323,13 @@ $$
 
 对于任意一个力学系统：
 
-- 当我们知道它的动能$T$与势能$V$的表达式时，我们就可以直接使用$Euler-Lagrange$方程求解出物体各个分量上的运动方程
+- 当我们知道它的动能$T$与势能$V$的表达式时，我们就可以直接使用$\text{Euler-Lagrange}$方程求解出物体各个分量上的运动方程
 
-- 当我们知道广义力的表达式$Q_\alpha$[^4]时，我们可以利用$D'Alembert$虚功原理求解出其势能$V$，随后可以进一步得到它的拉格朗日量，从而解出它的运动方程
+- 当我们知道广义力的表达式$Q_\alpha$[^4]时，我们可以利用$\text{D'Alembert}$虚功原理求解出其势能$V$，随后可以进一步得到它的拉格朗日量，从而解出它的运动方程
 
 我们以后会发现：$L(t, \mathbf{q,\dot q }) = T - V$只在低速（$v \ll c$）弱场（$V \ll mc^2$）时才成立. 一般情形下的拉格朗日量我们将在之后说明. 
 
-特殊地，对于牛顿力学下的一个质点，$T = \frac{1}{2}m(\mathbf{\dot r})^2$，$V = V(\mathbf r)$，其$Euler-Lagrange$方程
+特殊地，对于牛顿力学下的一个质点，$T = \frac{1}{2}m(\mathbf{\dot r})^2$，$V = V(\mathbf r)$，其$\text{Euler-Lagrange}$方程
 
 $$
 \frac{\mathrm d}{\mathrm d t}\left(m\mathbf{\dot r}\right) + \frac{\partial V}{\partial \mathbf{r}} = 0
@@ -337,7 +337,7 @@ $$
 \mathbf F = \frac{\mathrm d \left(m\mathbf v\right)}{\mathrm d t} = m \mathbf{\ddot r}
 $$
 
-退化为了牛顿第二定律的形式. 这说明，在牛顿力学的体系下，牛顿第二定律与$Euler-Lagrange$方程等价.
+退化为了牛顿第二定律的形式. 这说明，在牛顿力学的体系下，牛顿第二定律与$\text{Euler-Lagrange}$方程等价.
 
 **つづく**
 

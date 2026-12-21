@@ -55,9 +55,9 @@ $$
 
 即$h$为一个常函数. 我们称之为**广义能量守恒**，称现在的物理系统是一个**保守系统**.
 
-### 2. $Hamilton$力学
+### 2. $\text{Hamilton}$力学
 
-#### 2.1 $Lagrange$力学的不足
+#### 2.1 $\text{Lagrange}$力学的不足
 
 我们之前介绍过，我们可以利用拉格朗日量$L = L(t, \mathbf q, \mathbf{\dot q})$将系统的演化归结为一个关于广义坐标的二阶微分方程
 
@@ -67,11 +67,11 @@ $$
 
 从而求出位形空间中系统的运动方程. 但是这个方法稍微有一点缺陷：我们知道，一个质点的运动由其广义坐标$\mathbf q$与广义速度$\mathbf{\dot q}$确定. 而在位形空间中，我们只能得到系统的广义坐标信息$\mathbf q$，而无法直接得到系统的广义速度$\mathbf{\dot q}$. 另一方面，如果我们将广义坐标与广义速度张成一个空间$(\mathbf q, \mathbf{\dot q})$，称为**速度相空间**，并试图在速度相空间中确定系统的演化时，我们又会发现，由于存在一个自然的约束$\dfrac{\mathrm d}{\mathrm dt}\mathbf q = \mathbf{\dot q}$，广义速度时刻要受到广义坐标的束缚. 因此速度相空间中并不是每一个点都是有意义的.[^1]
 
-归根结底，出现这种问题是因为在$Lagrange$力学中，我们选取的参数$(\mathbf q, \mathbf{\dot q})$ 虽然相互独立，但是它们的地位并不是平等的. 我们不禁想问这样一个问题：我们能否找到一组合适且地位平等参数来描述物理系统的演化呢？
+归根结底，出现这种问题是因为在$\text{Lagrange}$力学中，我们选取的参数$(\mathbf q, \mathbf{\dot q})$ 虽然相互独立，但是它们的地位并不是平等的. 我们不禁想问这样一个问题：我们能否找到一组合适且地位平等参数来描述物理系统的演化呢？
 
 
 
-#### 2.2 $Legendre$变换
+#### 2.2 $\text{Legendre}$变换
 
 描述一个平面曲线需要哪些参数？
 
@@ -103,19 +103,19 @@ $$
 I = p x(p) - f(x(p))
 $$
 
-我们将其定义为曲线$y = f(x)$的$Legendre$变换.
+我们将其定义为曲线$y = f(x)$的$\text{Legendre}$变换.
 
-当然，这种形式的$Legendre$变换有诸多的限制条件，例如$y = f(x)$必须为性质足够好的严格下凸函数. 但是这种形式的变换已经足够我们使用了. 
+当然，这种形式的$\text{Legendre}$变换有诸多的限制条件，例如$y = f(x)$必须为性质足够好的严格下凸函数. 但是这种形式的变换已经足够我们使用了. 
 
 
 
-#### 2.3 $Hamilton$力学
+#### 2.3 $\text{Hamilton}$力学
 
-##### 2.3.1 哈密顿量$Hamiltonian$
+##### 2.3.1 哈密顿量$\text{Hamiltonian}$
 
-我们在想：我们能否通过$Legendre$变换，更换一组地位平等的参数，以描述物理系统的演化呢？
+我们在想：我们能否通过$\text{Legendre}$变换，更换一组地位平等的参数，以描述物理系统的演化呢？
 
-对于拉格朗日量$L = T - V$，其动能项是一个关于广义速度的二次型[^2]，而其势能项不包含广义速度. 因此，拉格朗日量是一个关于广义速度的严格下凸函数，符合$Lengendre$变换的使用条件.
+对于拉格朗日量$L = T - V$，其动能项是一个关于广义速度的二次型[^2]，而其势能项不包含广义速度. 因此，拉格朗日量是一个关于广义速度的严格下凸函数，符合$\text{Lengendre}$变换的使用条件.
 
 因此，对于拉格朗日量$L = L(t, \mathbf q, \mathbf{\dot q})$，我们固定$t$与$\mathbf q$为一个定值，对$\mathbf{\dot q}$进行$Lengendre$变换，可以得到：
 
@@ -131,7 +131,7 @@ $$
 
 其中$\mathbf {\dot q} = \mathbf{\dot q}(\mathbf p)$为广义动量的函数. 
 
-我们定义：$H(t, \mathbf q, \mathbf p) = p_{\alpha} \dot{q}^{\alpha} - L(t, \mathbf q, \mathbf{\dot q})$ 为物理系统的哈密顿量$Hamiltonian$.
+我们定义：$H(t, \mathbf q, \mathbf p) = p_{\alpha} \dot{q}^{\alpha} - L(t, \mathbf q, \mathbf{\dot q})$ 为物理系统的哈密顿量\text{Hamiltonian}$.
 
 我们发现，哈密顿量$H(t, \mathbf q, \mathbf p) = p_{\alpha} \dot{q}^{\alpha} - L(t, \mathbf q, \mathbf{\dot q})$与能量函数$h(t, \mathbf q, \mathbf{\dot q}) = \frac{\partial L}{\partial \dot{q}^{\alpha}}\dot{q^{\alpha}} - L$在形式上完全一致. 事实上，根据共轭动量的定义$p_\alpha = \dfrac{\partial L}{\partial \dot{q}^{\alpha}}$，原则上我们可以反解出$\dot q^\alpha = \dot q^\alpha (p_\alpha)$，再代回能量函数的表达式即可得到哈密顿量.
 
@@ -155,9 +155,9 @@ $$
 
 
 
-##### 2.3.2 $Hamilton$正则运动方程
+##### 2.3.2 $\text{Hamilton}$正则运动方程
 
-我们知道，拉格朗日量的演化服从$Euler-Lagrange$方程. 那么哈密顿量的演化又满足什么方程呢？我们不妨将哈密顿量对时间$t$，广义坐标$\mathbf q$与广义动量$\mathbf p$求个偏导试试.
+我们知道，拉格朗日量的演化服从$\text{Euler-Lagrange}$方程. 那么哈密顿量的演化又满足什么方程呢？我们不妨将哈密顿量对时间$t$，广义坐标$\mathbf q$与广义动量$\mathbf p$求个偏导试试.
 
 对时间求偏导：
 
@@ -177,7 +177,7 @@ $$
 \frac{\partial H}{\partial q^\alpha} = - \frac{\partial L}{\partial q^\alpha}
 $$
 
-又由$Euler-Lagrange$方程：$\dfrac{\partial L}{\partial q^\alpha} = \dfrac{\mathrm d}{\mathrm dt}\left( \dfrac{\partial L}{\partial \dot q^\alpha} \right) = \dot p_\alpha$,因此有
+又由$\text{Euler-Lagrange}$方程：$\dfrac{\partial L}{\partial q^\alpha} = \dfrac{\mathrm d}{\mathrm dt}\left( \dfrac{\partial L}{\partial \dot q^\alpha} \right) = \dot p_\alpha$,因此有
 
 $$
 \frac{\partial H}{\partial q^\alpha} = - \dot p_\alpha
@@ -202,7 +202,7 @@ $$
 \right.
 $$
 
-称作 **$Hamilton$ 正则运动方程** . 物理系统的演化均服从这一方程组. 
+称作 **$\text{Hamilton}$ 正则运动方程** . 物理系统的演化均服从这一方程组. 
 
 我们还可以用很多方法得到哈密顿正则运动方程，比如最小作用量原理或者对哈密顿量取微分等等，在这里不加赘述. 
 
@@ -232,7 +232,7 @@ $$
 \delta S = \frac{\partial L}{\partial \dot q^\alpha}\delta q^\alpha \Rightarrow \delta S = p_\alpha \delta q^\alpha
 $$
 
-我们思考一下$S$和什么参数有关. 首先，由于$L = L(t, \mathbf q, \mathbf{\dot q})$，因此$S$至多和$(t, \mathbf q, \mathbf{\dot q})$有关. 其中，和时间$t$有关是显然的，因为我们讨论的就是物理系统随时间的演化结果；此外，由于物理系统演化路径已经确定，因此我们一定可以从$Euler-Lagrange$方程中求解出广义坐标$\mathbf q = \mathbf q(t)$与广义速度$\mathbf{\dot q} = \mathbf{\dot q}(t)$的关系，所以我们只需要知道系统的广义坐标$\mathbf q$即可. 所以，$S = S(t, \mathbf q)$. 故有：
+我们思考一下$S$和什么参数有关. 首先，由于$L = L(t, \mathbf q, \mathbf{\dot q})$，因此$S$至多和$(t, \mathbf q, \mathbf{\dot q})$有关. 其中，和时间$t$有关是显然的，因为我们讨论的就是物理系统随时间的演化结果；此外，由于物理系统演化路径已经确定，因此我们一定可以从$\text{Euler-Lagrange}$方程中求解出广义坐标$\mathbf q = \mathbf q(t)$与广义速度$\mathbf{\dot q} = \mathbf{\dot q}(t)$的关系，所以我们只需要知道系统的广义坐标$\mathbf q$即可. 所以，$S = S(t, \mathbf q)$. 故有：
 
 $$
 \delta S = \frac{\partial S}{\partial q^\alpha} \delta q^\alpha
@@ -256,7 +256,7 @@ $$
 \frac{\partial S}{\partial t} + H(t, \mathbf q, \mathbf p) = 0
 $$
 
-称为$Hailton-Jacobi$方程.
+称为$\text{Hailton-Jacobi}$方程.
 
 
 
@@ -276,7 +276,7 @@ $$
 \frac{\mathrm dF}{\mathrm dt} = \frac{\partial F}{\partial t} + \frac{\partial F}{\partial q^\alpha}\frac{\partial H}{\partial p_\alpha} - \frac{\partial F}{\partial p_\alpha}\frac{\partial H}{\partial q^\alpha}
 $$
 
-在这里，我们引入一个更方便的记号：$Poisson$括号$\left[ F, G \right]_{PB} = \dfrac{\partial F}{\partial q^\alpha}\dfrac{\partial G}{\partial p_\alpha} - \dfrac{\partial F}{\partial p_\alpha}\dfrac{\partial G}{\partial q^\alpha}$. 这样，这个式子就可以写成
+在这里，我们引入一个更方便的记号：$\text{Poisson}$括号$\left[ F, G \right]_{PB} = \dfrac{\partial F}{\partial q^\alpha}\dfrac{\partial G}{\partial p_\alpha} - \dfrac{\partial F}{\partial p_\alpha}\dfrac{\partial G}{\partial q^\alpha}$. 这样，这个式子就可以写成
 
 $$
 \frac{\mathrm dF}{\mathrm dt} = \frac{\partial F}{\partial t} +\left[ F, H \right]_{PB}

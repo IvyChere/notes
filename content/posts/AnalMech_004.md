@@ -13,11 +13,11 @@ Tip: 分析力学的往期内容戳[这里](https://blogs.starspress.org/categor
 
 ### 1. 矢量分析基础
 
-> $Einstein$求和约定真的太好用了. 
+> $\text{Einstein}$求和约定真的太好用了. 
 > 
 > ——沃夏 · 硕德
 
-在讲矢量分析之前，我想先回顾一下我们老生常谈的$Einstein$求和约定. 
+在讲矢量分析之前，我想先回顾一下我们老生常谈的$\text{Einstein}$求和约定. 
 
 **当一个表达式中出现了重复的指标（包括上标、下标）相乘时，将这个重复指标视为求和索引，对表达式进行遍历求和**：
 
@@ -41,7 +41,7 @@ $$
 
 
 
-#### 1.1 $Kronecker$张量
+#### 1.1 $\text{Kronecker}$张量
 
 在线性空间$\mathbb R^n$中，我们一定可以找到一组单位正交基向量$\left\{ \mathbf{e}_1, \mathbf{e}_2,\ \dots, \mathbf{e}_n \right\}$. 我们从中选取两个基向量$\mathbf{e}_i, \mathbf{e}_j$，当$i = j$时，$\mathbf{e}_i \cdot \mathbf{e}_j = 1$；否则，$\mathbf{e}_i \cdot \mathbf{e}_j = 0$. 
 
@@ -64,7 +64,7 @@ $$
 
 ##### 1.1.1 性质
 
-$Kronecker$张量有一些比较废话的性质，比如：
+$\text{Kronecker}$张量有一些比较废话的性质，比如：
 
 - $\delta_{ij} = \delta_{ji}$
   这是废话
@@ -82,15 +82,15 @@ $$
 
 当然，你也可以写成$\mathbf A \cdot \mathbf B = A_iB_i$. 在合适的时候选取合适的数量积表示方法可以帮助我们更好地解决问题. 
 
-当然，有一点必须要格外注意：在$Kronecker$张量中，有些时候也会出现重复的指标，比如$\delta_{ii}$. 这种情况下千万不要忘记使用$Einstein$求和约定！
+当然，有一点必须要格外注意：在$\text{Kronecker}$张量中，有些时候也会出现重复的指标，比如$\delta_{ii}$. 这种情况下千万不要忘记使用$\text{Einstein}$求和约定！
 
 
 
-#### 1.2 $Levi-Civita$张量
+#### 1.2 $\text{Levi-Civita}$张量
 
-在线性空间$\mathbb R^n$中，我们一定可以找到一组单位正交基向量$\left\{ \mathbf{e}_1, \mathbf{e}_2,\ \dots, \mathbf{e}_n \right\}$. 我们从中选取两个基向量$\mathbf{e}_i, \mathbf{e}_j$，我们记$\mathbf{e}_i \times \mathbf{e}_j = \epsilon_{ijk}\ \mathbf e_k$. 我们称$\epsilon_{ijk}$为$Levi-Civita$张量.
+在线性空间$\mathbb R^n$中，我们一定可以找到一组单位正交基向量$\left\{ \mathbf{e}_1, \mathbf{e}_2,\ \dots, \mathbf{e}_n \right\}$. 我们从中选取两个基向量$\mathbf{e}_i, \mathbf{e}_j$，我们记$\mathbf{e}_i \times \mathbf{e}_j = \epsilon_{ijk}\ \mathbf e_k$. 我们称$\epsilon_{ijk}$为$\text{Levi-Civita}$张量.
 
-我们一般会这么定义$Levi-Civita$张量：
+我们一般会这么定义$\text{Levi-Civita}$张量：
 
 $$
 \epsilon_{ijk} = \left\{
@@ -112,7 +112,7 @@ $$
 
 - 当$ijk$三个值出现了重复值的时候（如$ijk$取诸如$111, 112, 113, 122, \dots$这样的值时），$\epsilon_{ijk} = 0$.
 
-我们还可以推出$Levi-Civita$张量的行列式形式：
+我们还可以推出\text{Levi-Civita}$张量的行列式形式：
 
 $$
 \epsilon_{ijk} = 
@@ -123,7 +123,7 @@ $$
 \end{vmatrix}
 $$
 
-你可以使用$Kronecker$张量的缩并性+哑指标展开消去$Levi-Civita$张量来得到这个式子. 但是我在这里就不加推导了，只在这证明这两个形式的等价性.
+你可以使用$\text{Kronecker}$张量的缩并性+哑指标展开消去$\text{Levi-Civita}$张量来得到这个式子. 但是我在这里就不加推导了，只在这证明这两个形式的等价性.
 
 - 当$ijk$存在重复指标时，上述行列式中存在两列完全相同. 因此$\epsilon_{ijk} = 0$.
 
@@ -249,13 +249,13 @@ $$
 
 
 
-### 2. $Poisson$括号
+### 2. $\text{Poisson}$括号
 
-在[上一篇文章](https://blogs.starspress.org/posts/analmech_003/#234-%E5%8A%9B%E5%AD%A6%E9%87%8F%E9%9A%8F%E6%97%B6%E9%97%B4%E7%9A%84%E6%BC%94%E5%8C%96)，我们就已经引入了$Poisson$括号. 在这里，我想对它进行进一步的介绍. 
+在[上一篇文章](https://blogs.starspress.org/posts/analmech_003/#234-%E5%8A%9B%E5%AD%A6%E9%87%8F%E9%9A%8F%E6%97%B6%E9%97%B4%E7%9A%84%E6%BC%94%E5%8C%96)，我们就已经引入了$\text{Poisson}$括号. 在这里，我想对它进行进一步的介绍. 
 
 #### 2.1 定义
 
-两个力学量$A, B$的$Poisson$括号，一般记作$\{ A, B\}$或者$[A, B]_{PB}$，又称经典正则对易子，遵循如下定义：
+两个力学量$A, B$的$\text{Poisson}$括号，一般记作$\{ A, B\}$或者$[A, B]_{PB}$，又称经典正则对易子，遵循如下定义：
 
 $$
 \{ A, B\} = \frac{\partial A}{\partial q^\alpha}\frac{\partial B}{\partial p_\alpha} - \frac{\partial B}{\partial q^\alpha}\frac{\partial A}{\partial p_\alpha}

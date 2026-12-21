@@ -13,7 +13,7 @@ Tip: 分析力学的往期内容戳[这里](https://blogs.starspress.org/categor
 
 ### 0. 从最速降线问题讲起......
 
-1696年6月，著名数学家$Johann \ Bernoulli$在一份科学期刊上发布了这样一个问题：
+1696年6月，著名数学家$\text{Johann \ Bernoulli}$在一份科学期刊上发布了这样一个问题：
 
 > 在铅直平面上两点A，B之间要连一条曲线，使得不受摩擦的质点在重力的作用下由静止开始沿这条曲线由A运动到B所需要的时间最少？
 
@@ -203,7 +203,7 @@ $$
 \frac{\partial L}{\partial y} - \frac{\mathrm d}{\mathrm dx} \left( \frac{\partial L}{\partial y'} \right) = 0
 $$
 
-称为$Euler-Lagrange$方程. 通过这个方程，我们可以求解出$S$取极值时，$y = y(x)$的表达式.
+称为$\text{Euler-Lagrange}$方程. 通过这个方程，我们可以求解出$S$取极值时，$y = y(x)$的表达式.
 
 
 
@@ -211,7 +211,7 @@ $$
 
 这个式子我们越看越眼熟...
 
-在[上一篇](https://blogs.starspress.org/posts/analmech_001/#213-%E6%96%B9%E7%A8%8B)，我们还介绍过另一个$Euler-Lagrange$方程
+在[上一篇](https://blogs.starspress.org/posts/analmech_001/#213-%E6%96%B9%E7%A8%8B)，我们还介绍过另一个$\text{Euler-Lagrange}$方程
 
 $$
 \frac{\mathrm d}{\mathrm d t}(\frac{\partial L}{\partial \dot q^\alpha}) - \frac{\partial L}{\partial q^\alpha} =0
@@ -223,7 +223,7 @@ $$
 S = \int_{t_1}^{t_2} \mathrm dt \ L(t, \mathbf q, \mathbf {\dot q})
 $$
 
-当物理系统的初末状态$t_1, t_2$确定时，若泛函$S$取到了极值，那么便可自然得出分析力学中的$Euler-Lagrange$方程.
+当物理系统的初末状态$t_1, t_2$确定时，若泛函$S$取到了极值，那么便可自然得出分析力学中的$\text{Euler-Lagrange}$方程.
 
 也就是说，当物理系统的初末状态确定时，物理系统的演化路径一定可以使得这样的泛函$S$取到极值.
 
