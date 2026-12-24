@@ -266,11 +266,12 @@ $$
 $$
 并定义一个反对称的矩阵
 $$
-\omega = \mqty
+\begin{aligned}
+&\omega = \mqty
 (\mathbf 0_{n \times n} & \mathbf {-1}_{n \times n} \\
 \mathbf {1}_{n \times n} & \mathbf 0_{n \times n}), \\ 
 
-其中\mathbf 1 = \mqty
+其中&\mathbf 1 = \mqty
 (1 & 0 & 0 & \cdots & 0 & 0 \\
  0 & 1 & 0 & \cdots & 0 & 0 \\
  \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
@@ -283,6 +284,7 @@ $$
  \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
  0 & 0 & 0 & \cdots & 0 & 0 \\
  0 & 0 & 0 & \cdots & 0 & 0 )_{n \times n}
+ \end{aligned}
 $$
 称为“辛矩阵”. 这样，$\text{Hamilton}$正则运动方程便可以简洁地写为：
 $$
@@ -320,7 +322,7 @@ $$
 $$
 \qty{F, G} := \pdv{F}{q^\alpha}\pdv{G}{p_\alpha} - \pdv{F}{p_\alpha}\pdv{G}{q^\alpha}
 $$
-
+特殊地，当$\qty{F, G} = 0$时，我们称$F$与$G$是**对易**的.
 
 #### 2.2 性质
 
@@ -352,7 +354,9 @@ $$
 & \left.
   \begin{array}{l}
   \{AB,C\}=A\{B,C\}+\{A,C\}B \\
-  \{A,BC\}=\{A,B\}C+B\{A,C\}
+  \{A,BC\}=\{A,B\}C+B\{A,C\} \\
+  \dfrac{\partial \{A, B\}}{\partial \lambda} = \{\dfrac{\partial A}{\partial \lambda}, B\}+\{A, \dfrac{\partial B}{\partial \lambda}\}, \\
+  \lambda为与相空间坐标无关的参数
   \end{array}
   \right\}\ \text{Leibniz律} \\[1.2em]
 & \left.
@@ -369,7 +373,16 @@ $$
 
 计算时注意$A, B, C$乘积的相对位置关系。
 
-#### 2.3 角动量分量间的关系
+#### 2.3 角动量的$\text{Poisson}$括号
+
+##### 2.3.1 角动量的常用泊松括号
+
+易求得：
+$$
+\qty{L_i, x_j} = \epsilon_{ijk}x_k, \ \qty{L_i, p_j} = \epsilon_{ijk}p_k
+$$
+
+##### 2.3.3 角动量分量间的关系
 
 已知：$L_i = \epsilon_{ijk}x_j p_k$，求证$\{L_i, L_j\} = \epsilon_{ijk}L_k$：
 
@@ -404,6 +417,34 @@ $$
 
 #### 2.4 力学量的演化
 
+对于任意一个力学量$F = F\qty(t, \xi)$，它随时间的导数为：
+$$
+\begin{aligned}
+\dot F & = \pdv{F}{t} + \pdv{F}{q^\alpha}\dot q^\alpha + \pdv{F}{p_\alpha}\dot p_\alpha = \pdv{F}{t} + \pdv{F}{q^\alpha}\qty(\pdv{H}{p_\alpha}) + \pdv{F}{p_\alpha}\qty(-\pdv{H}{q^\alpha}) \\ 
+& = \pdv{F}{t} + \qty{F, H}
+\end{aligned}
+$$
+如果$F$不显含时间，那么
+$$
+\dot F = \qty{F, H}
+$$
+也就是说：力学量沿哈密顿量生成的哈密顿向量场的方向导数就是力学量对时间的导数
 
+#### 2.5 $\text{Poisson}定理$
+
+$$
+\begin{aligned}
+\dv{\qty{F, G}}{t} &= \pdv{\qty{F, G}}{t} + \qty{\qty{F, G}, H} \\ 
+& = \qty{\pdv{F}{t}, G} + \qty{F, \pdv{G}{t}} - \qty{\qty{G, H}, F} - \qty{\qty{H, F}, G} \\
+& =\qty{\underbrace{\pdv{F}{t}+\qty{F, H}}_{\dv{F}{t}}, G} + \qty{F, \underbrace{\pdv{G}{t}+\qty{G, H}}_{\dv{G}{t}}} \\
+& = \qty{\dv{F}{t}, G} + \qty{F, \dv{G}{t}}
+\end{aligned}
+$$
+
+也就是说，$\text{Poisson}$括号对全导数也满足$\text{Leibniz}$律.
+
+特殊地，若$F$和$G$是运动常数，则$\dfrac{\dd {\qty{F, G}}}{\dd t}=0$，说明$\qty{F, G}$也是运动常数. 是为$\text{Poisson}定理$.
+
+**つづく**
 
 [^1]: 逆序数就是你学习线性代数它教材第一章上来就甩到你脸上的东西
