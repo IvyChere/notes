@@ -5,8 +5,9 @@ math = true
 title = '分析力学 004'
 tags = ['物理', '分析力学']
 categories = ['分析力学']
-description = "Poisson 括号"
-summary = "Poisson 括号与矢量分析基础"
+description = "矢量分析、相空间的辛结构与Poisson 括号"
+summary = "矢量分析基础与Poisson 括号"
+
 +++
 
 Tip: 分析力学的往期内容戳[这里](https://blogs.starspress.org/categories/%E5%88%86%E6%9E%90%E5%8A%9B%E5%AD%A6/)
@@ -20,7 +21,6 @@ Tip: 分析力学的往期内容戳[这里](https://blogs.starspress.org/categor
 在讲矢量分析之前，我想先回顾一下我们老生常谈的$\text{Einstein}$求和约定. 
 
 **当一个表达式中出现了重复的指标（包括上标、下标）相乘时，将这个重复指标视为求和索引，对表达式进行遍历求和**：
-
 $$
 p_i q_i :=\sum_{i=1}^{n} p_i q_i
 $$
@@ -112,7 +112,7 @@ $$
 
 - 当$ijk$三个值出现了重复值的时候（如$ijk$取诸如$111, 112, 113, 122, \dots$这样的值时），$\epsilon_{ijk} = 0$.
 
-我们还可以推出\text{Levi-Civita}$张量的行列式形式：
+我们还可以推出$\text{Levi-Civita}$张量的行列式形式：
 
 $$
 \epsilon_{ijk} = 
@@ -249,17 +249,78 @@ $$
 
 
 
-### 2. $\text{Poisson}$括号
+### 2. 相空间的辛形式
+
+我们先前在阐述$\text{Hamilton}$力学的优越性的时候提到，在$\text{Hamilton}$力学中，广义坐标$\mathbf{q}$与广义动量$\mathbf p$的地位是相等的. 但是两者随时间的演化，也就是所谓的$\text{Hamilton}$正则运动方程：
+$$
+\left\{
+\begin{aligned}
+\dot{p}_\alpha & = - \pdv{H}{q^\alpha} \\
+\dot{q}^\alpha & = \pdv{H}{p_\alpha}
+\end{aligned}
+\right.
+$$
+看起来却没有那么对称。如果我们将广义坐标与广义动量写成一个矢量
+$$
+\xi = \mqty(\mathbf q \\ \mathbf p) = \mqty(q^1, q^2, \cdots, q^n, p^1, p^2, \cdots, p^n)^{\mathrm T}
+$$
+并定义一个反对称的矩阵
+$$
+\omega = \mqty
+(\mathbf 0_{n \times n} & \mathbf {-1}_{n \times n} \\
+\mathbf {1}_{n \times n} & \mathbf 0_{n \times n}), \\ 
+
+其中\mathbf 1 = \mqty
+(1 & 0 & 0 & \cdots & 0 & 0 \\
+ 0 & 1 & 0 & \cdots & 0 & 0 \\
+ \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+ 0 & 0 & 0 & \cdots & 1 & 0 \\
+ 0 & 0 & 0 & \cdots & 0 & 1 )_{n \times n},
+ 
+ \mathbf 0 = \mqty
+ (0 & 0 & 0 & \cdots & 0 & 0 \\
+ 0 & 0 & 0 & \cdots & 0 & 0 \\
+ \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+ 0 & 0 & 0 & \cdots & 0 & 0 \\
+ 0 & 0 & 0 & \cdots & 0 & 0 )_{n \times n}
+$$
+称为“辛矩阵”. 这样，$\text{Hamilton}$正则运动方程便可以简洁地写为：
+$$
+\dot \xi = \omega^{-1} \pdv{H}{\xi} = \omega^{-1} \nabla H
+$$
+写成分量式即
+$$
+\dot \xi^\alpha = \omega^{\alpha\beta} \pdv{H}{\xi^\beta}
+$$
+类比于流体力学中的流体的速度$\mathbf v$，我们也可以把相空间中的$\dot \xi$画成一条条的“流线”. 对于相空间中任意一个给定的初始状态$\xi$，物理系统随时间的演化都是沿着相流进行的. 
+
+对于任意一个相空间上的标量函数$F(t,\xi)$，我们都可以定义
+$$
+\mathbf X_F := \omega^{-1} \nabla F
+$$
+称为标量函数$F$生成的的**哈密顿矢量场**. 这样，$\text{Hamilton}$正则运动方程可以描述为：**速度场是哈密顿量生成的哈密顿矢量场**.
+
+为什么我们要这么定义呢？我们可以改写一下$\text{Hamilton}$正则运动方程：
+$$
+\dot \xi = \mathbf{1}\omega^{-1} \nabla H = \qty(\nabla \xi)^{\mathrm T} \omega^{-1} \qty(\nabla H) = \qty(\nabla \xi)^{\mathrm T}\mathbf X_H = \pdv{\xi}{\mathbf X_H}
+$$
+也就是说：**相空间中的速度场是位置在哈密顿量生成的哈密顿矢量场上的方向导数**. 我们可以合理推测，“沿着不同标量函数生成的哈密顿矢量场的方向导数”这个概念可能有特殊的物理意义。
+
+### 3. $\text{Poisson}$括号
 
 在[上一篇文章](https://blogs.starspress.org/posts/analmech_003/#234-%E5%8A%9B%E5%AD%A6%E9%87%8F%E9%9A%8F%E6%97%B6%E9%97%B4%E7%9A%84%E6%BC%94%E5%8C%96)，我们就已经引入了$\text{Poisson}$括号. 在这里，我想对它进行进一步的介绍. 
 
 #### 2.1 定义
 
-两个力学量$A, B$的$\text{Poisson}$括号，一般记作$\{ A, B\}$或者$[A, B]_{PB}$，又称经典正则对易子，遵循如下定义：
+前面提到，“沿着不同标量函数生成的哈密顿矢量场的方向导数”这个概念是很值得研究的. 我们因此定义标量函数$F$沿着$\mathbf X_G$的方向导数：
+$$
+\qty{F, G} := \pdv{F}{\mathbf X_G} = \qty(\nabla F)^{\mathrm T} \omega^{-1} \qty(\nabla G) = \omega^{\alpha\beta} \pdv{F}{\xi^\alpha} \pdv{G}{\xi^\beta}
+$$
+其中，$\qty{F, G}$（也写作$\qty[F, G]$）称为标量函数$F$和$G$的$$\text{Poisson}$$括号. 如果我们将辛矩阵$\omega^{\alpha\beta}$与坐标$\xi$写开，那么$$\text{Poisson}$$括号可以定义成：
+$$
+\qty{F, G} := \pdv{F}{q^\alpha}\pdv{G}{p_\alpha} - \pdv{F}{p_\alpha}\pdv{G}{q^\alpha}
+$$
 
-$$
-\{ A, B\} = \frac{\partial A}{\partial q^\alpha}\frac{\partial B}{\partial p_\alpha} - \frac{\partial B}{\partial q^\alpha}\frac{\partial A}{\partial p_\alpha}
-$$
 
 #### 2.2 性质
 
@@ -280,26 +341,29 @@ $$
 
 $$
 \begin{aligned}
-&\ \{ A, B\} = -\{B, A\} \\
-\\
-&\left.\begin{array}{l}
-\{A+B, C\} = \{A, C\} + \{B, C\} \\
-\{A, B+C\} = \{A, B\} + \{A, C\} \\
-\lambda\{A, B\} = \{\lambda A, B\} = \{A, \lambda B\}
-\end{array}\right\} \text{线性性} \\
-\\
-&\left.\begin{array}{l}
-\{AB, C\} = A\{B, C\} + \{A, C\}B \\
-\{A, BC\} = \{A, B\}C + B\{A, C\}
-\end{array}\right\} \text{Lebniz律} \\
-\\
-&\left.\begin{array}{l}
-\{A, f(B)\} = \{A, B\}\dfrac{\partial f}{\partial B} \\
-\{f(A), B\} = \dfrac{\partial f}{\partial A}\{A, B\}
-\end{array}\right\} \\
-\\
-&\ \{ A, B^n\} =n\{A, B\}B^{n-1} \\
-&\ \{ A^n, B\} =nA^{n-1}\{A, B\}
+& \{A,B\}=-\{B,A\} \\[1.2em]
+& \left.
+  \begin{array}{l}
+  \{A+B,C\}=\{A,C\}+\{B,C\} \\
+  \{A,B+C\}=\{A,B\}+\{A,C\} \\
+  \lambda\{A,B\}=\{\lambda A,B\}=\{A,\lambda B\}
+  \end{array}
+  \right\}\ \text{线性性} \\[1.2em]
+& \left.
+  \begin{array}{l}
+  \{AB,C\}=A\{B,C\}+\{A,C\}B \\
+  \{A,BC\}=\{A,B\}C+B\{A,C\}
+  \end{array}
+  \right\}\ \text{Leibniz律} \\[1.2em]
+& \left.
+  \begin{array}{l}
+  \{A,f(B)\}=\{A,B\}\dfrac{\partial f}{\partial B} \\
+  \{f(A),B\}=\dfrac{\partial f}{\partial A}\{A,B\}
+  \end{array}
+  \right\} \\[1.2em]
+& \{A,\{B,C\}\}+\{B,\{C,A\}\}+\{C,\{A,B\}\}=0 \ \text{Jacobi恒等式}\\[1.2em]
+& \{A,B^n\}=n\{A,B\}B^{n-1} \\[1.2em]
+& \{A^n,B\}=nA^{n-1}\{A,B\}
 \end{aligned}
 $$
 
@@ -337,6 +401,8 @@ $$
 &&\text{Q.E.D}
 \end{aligned}
 $$
+
+#### 2.4 力学量的演化
 
 
 

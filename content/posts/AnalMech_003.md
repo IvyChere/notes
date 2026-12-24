@@ -226,7 +226,7 @@ $$
 = \int_{t_0}^{t} \mathrm dt\left[ \frac{\partial L}{\partial q^\alpha}\delta q^\alpha  - \frac{\mathrm d}{\mathrm dt}\left( \frac{\partial L}{\partial \dot q^\alpha}\right) \delta q^\alpha  \right] + \left. \left( \frac{\partial L}{\partial \dot q^\alpha}\delta q^\alpha \right) \right|_{t_0}^{t}
 $$
 
-由于系统演化的物理路径已经确定，故$ \dfrac{\partial L}{\partial q^\alpha}  - \dfrac{\mathrm d}{\mathrm dt}\left( \dfrac{\partial L}{\partial \dot q^\alpha}\right) = 0$恒成立. 又由于起始状态确定，因而$\delta q^\alpha(t_0) = 0$ . 因此，上式可以化为：
+由于系统演化的物理路径已经确定，故$\dfrac{\partial L}{\partial q^\alpha}  - \dfrac{\mathrm d}{\mathrm dt}\left( \dfrac{\partial L}{\partial \dot q^\alpha}\right) = 0$恒成立. 又由于起始状态确定，因而$\delta q^\alpha(t_0) = 0$ . 因此，上式可以化为：
 
 $$
 \delta S = \frac{\partial L}{\partial \dot q^\alpha}\delta q^\alpha \Rightarrow \delta S = p_\alpha \delta q^\alpha
