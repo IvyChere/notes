@@ -316,7 +316,7 @@ $$
 $$
 \qty{F, G} := \pdv{F}{\mathbf X_G} = \qty(\nabla F)^{\mathrm T} \omega^{-1} \qty(\nabla G) = \omega^{\alpha\beta} \pdv{F}{\xi^\alpha} \pdv{G}{\xi^\beta}
 $$
-其中，$\qty{F, G}$（也写作$\qty[F, G]$）称为标量函数$F$和$G$的$$\text{Poisson}$$括号. 如果我们将辛矩阵$\omega^{\alpha\beta}$与坐标$\xi$写开，那么$$\text{Poisson}$$括号可以定义成：
+其中，$\qty{F, G}$（也写作$\qty[F, G]$）称为标量函数$F$和$G$的$\text{Poisson}$括号. 如果我们将辛矩阵$\omega^{\alpha\beta}$与坐标$\xi$写开，那么$\text{Poisson}$括号可以定义成：
 $$
 \qty{F, G} := \pdv{F}{q^\alpha}\pdv{G}{p_\alpha} - \pdv{F}{p_\alpha}\pdv{G}{q^\alpha}
 $$
