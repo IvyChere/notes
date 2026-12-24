@@ -267,24 +267,27 @@ $$
 并定义一个反对称的矩阵
 $$
 \begin{aligned}
-&\omega = \mqty
-(\mathbf 0_{n \times n} & \mathbf {-1}_{n \times n} \\
-\mathbf {1}_{n \times n} & \mathbf 0_{n \times n}), \\ 
-
-其中&\mathbf 1 = \mqty
-(1 & 0 & 0 & \cdots & 0 & 0 \\
- 0 & 1 & 0 & \cdots & 0 & 0 \\
- \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
- 0 & 0 & 0 & \cdots & 1 & 0 \\
- 0 & 0 & 0 & \cdots & 0 & 1 )_{n \times n},
- 
- \mathbf 0 = \mqty
- (0 & 0 & 0 & \cdots & 0 & 0 \\
- 0 & 0 & 0 & \cdots & 0 & 0 \\
- \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
- 0 & 0 & 0 & \cdots & 0 & 0 \\
- 0 & 0 & 0 & \cdots & 0 & 0 )_{n \times n}
- \end{aligned}
+&\omega = 
+\begin{pmatrix}
+\mathbf{0}_{n \times n} & \mathbf{-1}_{n \times n} \\
+\mathbf{1}_{n \times n} & \mathbf{0}_{n \times n}
+\end{pmatrix}, \\
+&\text{其中 } 
+\mathbf{1} = 
+\begin{pmatrix}
+1 & 0 & \cdots & 0 \\
+0 & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & 1
+\end{pmatrix}_{n \times n}, \quad
+\mathbf{0} = 
+\begin{pmatrix}
+0 & 0 & \cdots & 0 \\
+0 & 0 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & 0
+\end{pmatrix}_{n \times n}
+\end{aligned}
 $$
 称为“辛矩阵”. 这样，$\text{Hamilton}$正则运动方程便可以简洁地写为：
 $$
